@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Custom CSS -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { display: flex; min-height: 100vh; background: #f3f4f6; }
+
+    /* Sidebar */
+    aside {
+      width: 250px; background: #111827; color: white; display: flex; flex-direction: column;
+    }
+    aside .logo {
+      padding: 20px; font-size: 22px; font-weight: bold; border-bottom: 1px solid #1f2937;
+    }
+    aside nav { flex: 1; padding: 10px; }
+    aside nav button {
+      width: 100%; text-align: left; padding: 12px 16px; margin-bottom: 6px;
+      border: none; border-radius: 6px; background: none; color: white; font-size: 16px;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.2s;
+    }
+    aside nav button:hover { background: #1f2937; }
+    aside nav button.active { background: #1f2937; font-weight: bold; }
+
+    /* Main */
+    main { flex: 1; padding: 30px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      background: white; padding: 20px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 28px; color: #1f2937; }
+    header p { color: #6b7280; }
+    header .profile { display: flex; align-items: center; gap: 10px; }
+    header .avatar {
+      width: 50px; height: 50px; border-radius: 50%; background: #9ca3af; border: 2px solid #d1d5db;
+    }
+
+    section {
+      background: white; padding: 20px; border-radius: 12px; margin-bottom: 25px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1); transition: 0.2s;
+    }
+    section:hover { box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+    section h2 {
+      font-size: 20px; font-weight: 600; color: #1f2937; margin-bottom: 16px;
+      border-bottom: 1px solid #e5e7eb; padding-bottom: 6px;
+    }
+
+    /* Inputs & Buttons */
+    input, select {
+      padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; flex: 1;
+      outline: none; transition: 0.2s;
+    }
+    input:focus, select:focus { border-color: #14b8a6; box-shadow: 0 0 0 2px #14b8a6; }
+    .btn {
+      background: #0d9488; color: white; border: none; padding: 12px 18px; border-radius: 8px;
+      cursor: pointer; transition: 0.2s; font-size: 15px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: #0f766e; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px; border: 1px solid #e5e7eb; text-align: left; }
+    th { background: #f9fafb; font-weight: 500; color: #374151; }
+    td { color: #111827; }
+    tr:hover { background: #f3f4f6; }
+    .link-btn { color: #0d9488; cursor: pointer; text-decoration: underline; }
+    .link-btn:hover { color: #115e59; }
+
+    .flex { display: flex; gap: 10px; align-items: center; }
+    .grid { display: grid; gap: 15px; }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside>
+    <div class="logo">Admin Panel</div>
+    <nav>
+      <button class="active">🏠 Dashboard</button>
+      <button>👥 Customers</button>
+      <button>📁 Drawings</button>
+      <button>🔍 Search</button>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Header -->
+    <header>
+      <div>
+        <h1>Dashboard</h1>
+        <p>Welcome back, Admin</p>
+      </div>
+      <div class="profile">
+        <span style="color:#6b7280;">Profile</span>
+        <div class="avatar"></div>
+      </div>
+    </header>
+
+    <!-- Customer Section -->
+    <section>
+      <h2>Customer Management</h2>
+      <div class="flex">
+        <input type="text" id="customerName" placeholder="Customer Name" />
+        <button class="btn" onclick="addCustomer()">➕ Add</button>
+      </div>
+    </section>
+
+    <!-- Drawing Upload -->
+    <section>
+      <h2>Drawing Upload</h2>
+      <div class="grid grid-3">
+        <select id="customerSelect">
+          <option>Select Customer</option>
+          <option>Bajaj</option>
+        </select>
+        <input type="text" id="drawingNo" placeholder="Drawing No." readonly />
+        <input type="file" id="fileInput" accept=".pdf" onchange="extractDrawingNo(event)" />
+      </div>
+      <br />
+      <button class="btn" onclick="uploadDrawing()">📤 Upload</button>
+    </section>
+
+    <!-- Search Section -->
+    <section>
+      <h2>Search & Display</h2>
+      <div class="flex" style="flex-wrap:wrap;">
+        <input type="text" placeholder="Search Drawing No." style="min-width:200px;" />
+        <select style="min-width:200px;">
+          <option>Select Customer</option>
+          <option>Bajaj</option>
+        </select>
+        <button class="btn">Search</button>
+      </div>
+      <br />
+      <div style="overflow-x:auto; border:1px solid #e5e7eb; border-radius:8px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Drawing No</th>
+              <th>File</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>JL101220</td>
+              <td><span class="link-btn">View</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- JS -->
+  <script>
+    function addCustomer() {
+      const input = document.getElementById("customerName");
+      if (!input.value.trim()) {
+        alert("Please enter a customer name");
+        return;
+      }
+      alert("Customer Added: " + input.value);
+      input.value = "";
+    }
+
+    function extractDrawingNo(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const fileName = file.name.split(".").slice(0, -1).join(".");
+        document.getElementById("drawingNo").value = fileName;
+      }
+    }
+
+    function uploadDrawing() {
+      const fileInput = document.getElementById("fileInput");
+      if (!fileInput.files.length) {
+        alert("Please select a PDF");
+        return;
+      }
+      alert("Drawing uploaded successfully!");
+      fileInput.value = "";
+      document.getElementById("drawingNo").value = "";
+    }
+  </script>
+</body>
+</html>
